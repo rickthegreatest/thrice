@@ -1,0 +1,28 @@
+{
+  "name": "thrice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Your AI agents get stuck on questions only your team can answer. You tap an answer. After three equal answers, they stop asking.",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/server.ts",
+    "dev": "DEV=1 node --disable-warning=ExperimentalWarning --env-file-if-exists=.env --watch src/server.ts",
+    "seed": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/seed.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 'test/*.test.ts'"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rickthegreatest/thrice.git"
+  },
+  "keywords": [
+    "ai-agents",
+    "human-in-the-loop",
+    "mcp",
+    "claude-code",
+    "approvals"
+  ]
+}

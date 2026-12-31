@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><title>Thrice docs</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" id="icon"><link rel="preload" href="/gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><meta name="theme-color" content="#ff6b3d"></head>
+<body class="go"><header class="wrap bar"><a class="logo" href="/">Thrice</a><nav><a href="https://github.com/rickthegreatest/thrice">GitHub</a><a href="/app">Open Thrice</a></nav></header>
+<main><section class="sheet docs"><h1>Docs</h1>
+<h2>Connect an agent</h2><p>Open Connect in Thrice and paste the line you get there. The agent then has two tools: <b>ask</b> and <b>check</b>.</p>
+<p>The Claude Code line also adds this sentence to CLAUDE.md. Using another agent? Put it in AGENTS.md yourself. Smaller models need it to remember to ask.</p>
+<div class="code"><pre>Need a choice, answer or approval from a person? Ask it with the thrice "ask" tool, not in the chat: nobody may be reading along. Never guess.</pre></div>
+<h2>Without MCP</h2><p>Ask, and wait up to 50 seconds for the answer:</p>
+<div class="code"><pre>POST <span class="o"></span>/v1/asks?wait=50
+Authorization: Bearer thr_…
+Content-Type: application/json
+
+{
+  "question": "May I use a library to draw the sales graph?",
+  "kind": "use-library",
+  "facts": { "license": "MIT" },
+  "undo": "easy",
+  "project": "web-shop",
+  "topic": "legal",
+  "options": ["Yes", "No"],
+  "detail": "It saves me about a day.",
+  "link": "https://example.com/pull/42"
+}</pre></div>
+<p>You get <code>{"status":"answered","answer":"Yes"}</code>, or <code>{"status":"waiting","id":"…"}</code>. Then ask again later:</p>
+<div class="code"><pre>GET <span class="o"></span>/v1/asks/ID?wait=50</pre></div>
+<h2>What Thrice learns</h2><p>It looks at three equal answers to the same <b>kind</b> of question in one project, and finds the <b>facts</b> they share. Three times yes with license MIT? It offers: always yes, when the license is MIT.</p>
+<p>Three yeses with nothing in common prove nothing, so there is no offer. A question with a fact nobody has seen before goes to a person. Nothing is taken over until someone taps “Stop asking me”.</p>
+<p>Your own words are passed on to the agent, but never become a rule.</p>
+<h2>Pictures</h2><p>With the <b>picture</b> tool an agent uploads one screenshot per option, so people can answer by looking. Only your team can see them. Thrice keeps the last 200, for 30 days at most.</p>
+<h2>What it never takes over</h2><p>Any question the agent marks <code>"undo":"hard"</code> or leaves unmarked, choices between pictures, and any question that mentions deleting, paying, releasing, production, migrations, passwords or secrets, whatever the agent says.</p>
+<p>Every tenth automatic answer goes to a person as a check. A different answer there ends the rule.</p>
+<h2>Good to know</h2><p>The agent states the facts and picks the kind. Thrice checks the wording, but it does not read your code. Keep your tests and branch protection on.</p>
+<h2>Who gets the question</h2><p>The people who picked that topic under Team. If nobody did, everyone. After 30 minutes without an answer, everyone sees it.</p>
+<h2>Run it yourself</h2><p>You need Node 24 or newer, or Docker. Everything is stored in one file, <code>data/thrice.db</code>. All settings are in <code>.env.example</code>. Set <code>CLOSED=1</code> to let people in by invite only.</p>
+</section></main><script type="module" src="/docs.js"></script></body></html>
